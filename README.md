@@ -25,12 +25,12 @@ pip install pixi  # or see pixi docs for latest install command
 
 ```bash
 git clone https://github.com/gbazad93/llm-graphical-chatbot
-cd <your-repo-folder>
+cd llm-graphical-chatbot
 ```
 
 ### 3. Set up the pixi environment
 
-If you already have a `pixi.toml` file (shared or in this repo):
+This repository includes a committed `pixi.toml`. Install the environment with:
 
 ```bash
 pixi install
@@ -51,13 +51,19 @@ pip install -r requirements.txt
 
 ### 4. Set your OpenAI API key
 
-You can store your API key in a `.env` file in the project root (where the main `.py` file is):
+This repository includes a committed [`.env.example`](./.env.example) file. Copy it to `.env` in the project root (where the main `.py` file is) and replace the placeholder with your key:
+
+```bash
+cp .env.example .env
+```
+
+On Windows, you can copy the file with `copy .env.example .env`. Then edit `.env` so it contains:
 
 ```
 OPENAI_API_KEY=sk-...your-openai-api-key...
 ```
 
-However, for improved security, **we recommend storing your API key as a system environment variable**.
+You can also store your API key in a `.env` file you create yourself. However, for improved security, **we recommend storing your API key as a system environment variable**.
 
 **On Windows:**  
 Open a command prompt window and run:
