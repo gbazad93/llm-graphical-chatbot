@@ -98,6 +98,19 @@ python main.py
 
 ---
 
+## Running tests
+
+The tests mock the OpenAI client. They do not call the real API, and they do not read a `.env` file.
+
+```bash
+pip install -r requirements-dev.txt
+QT_QPA_PLATFORM=offscreen pytest
+```
+
+`QT_QPA_PLATFORM=offscreen` lets the PyQt worker check run without a display. GitHub Actions runs the same command (see `.github/workflows/tests.yml`).
+
+---
+
 ## Dependencies
 - [PyQt6](https://pypi.org/project/PyQt6/)
 - [openai](https://pypi.org/project/openai/)
